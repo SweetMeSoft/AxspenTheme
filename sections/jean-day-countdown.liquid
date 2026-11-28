@@ -1,7 +1,6 @@
-{% comment %}
 {%- liquid
   assign section_id = '#shopify-section-' | append: section.id
-  assign end_time_iso = section.settings.end_time | default: '2026-10-30T23:59:59-05:00'
+  assign end_time_iso = section.settings.end_time | default: '2026-11-29T23:59:59-05:00'
   assign now_ts = 'now' | date: '%s' | plus: 0
   assign end_ts = end_time_iso | date: '%s' | plus: 0
   assign diff_seconds = end_ts | minus: now_ts
@@ -14,13 +13,14 @@
     assign init_minutes = rem_hours | divided_by: 60
     assign init_seconds = rem_hours | modulo: 60
   else
-    assign init_days = 3
-    assign init_hours = 4
-    assign init_minutes = 50
+    assign init_days = 0
+    assign init_hours = 0
+    assign init_minutes = 0
     assign init_seconds = 0
   endif
 -%}
 
+{%- if diff_seconds > 0 -%}
 <style>
   {{ section_id }} {
     display: block !important;
@@ -274,7 +274,7 @@
       </div>
 
       {%- if section.settings.button_label != blank -%}
-        <a href="{{ section.settings.button_link | default: '/collections/sabor-a-casa' }}" class="jd-countdown-cta">
+        <a href="{{ section.settings.button_link | default: '/collections/all' }}" class="jd-countdown-cta">
           {{ section.settings.button_label | escape }}
         </a>
       {%- endif -%}
@@ -286,10 +286,10 @@
   (function() {
     var root = document.querySelector('{{ section_id }} [data-jd-countdown]');
     if (!root) return;
-    var endIso = root.getAttribute('data-end-time') || '2026-10-30T23:59:59-05:00';
+    var endIso = root.getAttribute('data-end-time') || '2026-11-29T23:59:59-05:00';
     var targetMs = Date.parse(endIso);
     if (isNaN(targetMs)) {
-      targetMs = new Date(2026, 9, 30, 23, 59, 59).getTime();
+      targetMs = Date.parse('2026-11-29T23:59:59-05:00');
     }
 
     var elDays = root.querySelector('[data-jd-days]');
@@ -301,13 +301,18 @@
       return n < 10 ? '0' + n : String(n);
     }
 
+    function hideSection() {
+      root.style.display = 'none';
+      var sectionEl = root.closest('.shopify-section');
+      if (sectionEl) {
+        sectionEl.style.setProperty('display', 'none', 'important');
+      }
+    }
+
     function tick() {
       var rem = Math.floor((targetMs - Date.now()) / 1000);
       if (rem <= 0) {
-        if (elDays) elDays.textContent = '00';
-        if (elHours) elHours.textContent = '00';
-        if (elMinutes) elMinutes.textContent = '00';
-        if (elSeconds) elSeconds.textContent = '00';
+        hideSection();
         return false;
       }
       var d = Math.floor(rem / 86400);
@@ -328,11 +333,17 @@
     }
   })();
 </script>
-{% endcomment %}
+{%- else -%}
+<style>
+  {{ section_id }} {
+    display: none !important;
+  }
+</style>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "Cuenta Regresiva Jean Day",
+  "name": "Cuenta Regresiva Promo",
   "tag": "section",
   "class": "jean-day-countdown-section",
   "settings": [
@@ -340,32 +351,32 @@
       "type": "text",
       "id": "badge_text",
       "label": "Etiqueta",
-      "default": "JEAN DAY AXSPEN"
+      "default": "BLACK FRIDAY AXSPEN"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Título principal",
-      "default": "¡Aprovecha antes de que termine el Jean Day!"
+      "default": "¡Aprovecha antes de que termine el Black Friday!"
     },
     {
       "type": "text",
       "id": "subtext",
       "label": "Subtítulo",
-      "default": "Jeans desde $89.900 · Llevando 2 o más cada uno baja $20.000 (hasta el 30 de octubre 11:59 p.m.)"
+      "default": "20% en toda la tienda · Hasta 40% en rebajas hasta el 29 de noviembre a las 11:59 p.m."
     },
     {
       "type": "text",
       "id": "end_time",
       "label": "Fecha y hora de cierre (ISO 8601)",
-      "default": "2026-10-30T23:59:59-05:00",
+      "default": "2026-11-29T23:59:59-05:00",
       "info": "Formato: YYYY-MM-DDTHH:MM:SS-05:00 (Hora Colombia)"
     },
     {
       "type": "text",
       "id": "button_label",
       "label": "Texto del botón",
-      "default": "Ver Jeans en Oferta"
+      "default": "Ver Ofertas"
     },
     {
       "type": "url",
@@ -433,7 +444,7 @@
   ],
   "presets": [
     {
-      "name": "Cuenta Regresiva Jean Day"
+      "name": "Cuenta Regresiva Promo"
     }
   ]
 }

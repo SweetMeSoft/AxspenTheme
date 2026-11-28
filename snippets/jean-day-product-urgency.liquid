@@ -1,7 +1,7 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign low_threshold = block.settings.low_stock_threshold | default: 5
-  assign end_time_iso = block.settings.end_time | default: '2026-10-30T23:59:59-05:00'
+  assign end_time_iso = block.settings.end_time | default: '2026-11-29T23:59:59-05:00'
   assign now_ts = 'now' | date: '%s' | plus: 0
   assign end_ts = end_time_iso | date: '%s' | plus: 0
   assign diff_seconds = end_ts | minus: now_ts
@@ -180,7 +180,7 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
         </svg>
-        {{ block.settings.bestseller_label | default: 'Más vendido · Jean Day' | escape }}
+        {{ block.settings.bestseller_label | default: 'Más vendido' | escape }}
       </span>
     {%- endif -%}
 
@@ -220,7 +220,6 @@
     <div class="jd-stock-bar-fill-{{ block.id }}" data-jd-stock-fill style="width: {{ fill_pct }}%;"></div>
   </div>
 
-  {% comment %}
   {%- if block.settings.show_countdown and diff_seconds > 0 -%}
     <div class="jd-prod-timer-{{ block.id }}" data-jd-prod-timer>
       <span class="jd-prod-timer-label-{{ block.id }}">
@@ -228,7 +227,7 @@
           <circle cx="12" cy="12" r="9"/>
           <path d="M12 7v5l3 2"/>
         </svg>
-        {{ block.settings.countdown_label | default: 'Jean Day termina en:' | escape }}
+        {{ block.settings.countdown_label | default: 'Black Friday termina en:' | escape }}
       </span>
       <div class="jd-prod-timer-digits-{{ block.id }}" role="timer" aria-live="polite">
         <span class="jd-prod-timer-chip-{{ block.id }}" data-jd-d>{{ init_days }}d</span>
@@ -241,7 +240,6 @@
       </div>
     </div>
   {%- endif -%}
-  {% endcomment %}
 
   <script type="application/json" data-jd-variants-meta>
     [
@@ -343,9 +341,12 @@
     }
 
     var timerWrap = root.querySelector('[data-jd-prod-timer]');
-    var endIso = root.getAttribute('data-end-time');
+    var endIso = root.getAttribute('data-end-time') || '2026-11-29T23:59:59-05:00';
     if (timerWrap && endIso) {
       var targetMs = Date.parse(endIso);
+      if (isNaN(targetMs)) {
+        targetMs = Date.parse('2026-11-29T23:59:59-05:00');
+      }
       if (!isNaN(targetMs)) {
         var elD = timerWrap.querySelector('[data-jd-d]');
         var elH = timerWrap.querySelector('[data-jd-h]');

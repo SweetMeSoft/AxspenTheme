@@ -30,7 +30,7 @@
             "heading": "",
             "description": "",
             "button_label": "",
-            "banner_link": "shopify://collections/nueva-coleccion-1",
+            "banner_link": "shopify://collections/nueva-coleccion",
             "header-1f9cd8c81831128556b1941c5b7d1b17": null,
             "text_alignment": "center",
             "content_position": "center",
@@ -106,12 +106,18 @@
       "disabled": true,
       "settings": {},
       "blocks": {}
+    },
+    "jean_day_countdown": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {}
     }
   },
   "order": [
     "17930277429c1e01d5",
     "gp_global_section_557313572275750081_9djEUM",
     "gp_global_section_561241152934642544_xXCHfb",
+    "jean_day_countdown",
     "gp_global_section_617682360472699844_CWginx",
     "testimonial",
     "new_product_carousel_QUgwqt",

@@ -38,12 +38,12 @@
     "jean_day_countdown": {
       "type": "jean-day-countdown",
       "settings": {
-        "badge_text": "JEAN DAY AXSPEN",
-        "heading": "¡Aprovecha antes de que termine el Jean Day!",
-        "subtext": "Precios especiales desde $89.900 hasta el 30 de octubre a las 11:59 p.m.",
-        "end_time": "2026-10-30T23:59:59-05:00",
-        "button_label": "Ver Jeans en Oferta",
-        "button_link": "shopify://collections/jeans",
+        "badge_text": "BLACK FRIDAY AXSPEN",
+        "heading": "¡Aprovecha antes de que termine el Black Friday!",
+        "subtext": "20% en toda la tienda · Hasta 40% en rebajas hasta el 29 de noviembre a las 11:59 p.m.",
+        "end_time": "2026-11-29T23:59:59-05:00",
+        "button_label": "Ver Ofertas",
+        "button_link": "/collections/all",
         "bg_color": "#232020",
         "text_color": "#ffffff",
         "accent_color": "#ce373a",
@@ -80,7 +80,7 @@
             "title": "Blusas",
             "image": "shopify://shop_images/jd-cat-blusas.png",
             "image_url": "https://cdn.shopify.com/s/files/1/0926/2350/3645/files/jd-cat-blusas.png?v=1793066391",
-            "link": "shopify://collections/blusas"
+            "link": "shopify://collections/blusas-y-camisas"
           }
         },
         "slide_chaquetas": {
@@ -98,7 +98,7 @@
             "title": "Buzos",
             "image": "shopify://shop_images/jd-cat-buzos.png",
             "image_url": "https://cdn.shopify.com/s/files/1/0926/2350/3645/files/jd-cat-buzos.png?v=1793066391",
-            "link": "shopify://collections/buzos-mujer"
+            "link": "shopify://collections/sacos-y-buzos"
           }
         },
         "slide_faldas": {
@@ -116,7 +116,7 @@
             "title": "Blazer",
             "image": "shopify://shop_images/jd-cat-blazer.png",
             "image_url": "https://cdn.shopify.com/s/files/1/0926/2350/3645/files/jd-cat-blazer.png?v=1793066391",
-            "link": "shopify://collections/blazers"
+            "link": "shopify://collections/trajes-blazer"
           }
         }
       },
