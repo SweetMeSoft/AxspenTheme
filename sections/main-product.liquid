@@ -367,15 +367,7 @@
 						<a href="{{ product.url | split: '?' | first }}">{{- product.title | escape -}}</a>
 					</h2>
 
-					{%- capture bf_price -%}
-						{%- render 'bf-price', product: product, variant: selected_product -%}
-					{%- endcapture -%}
-
-					{%- if bf_price != blank -%}
-						{{- bf_price -}}
-					{%- else -%}
-						{%- render 'price', product: product -%}
-					{%- endif -%}
+					{%- render 'price', product: product -%}
 				</div>
 			</div>
 
