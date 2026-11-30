@@ -16,6 +16,7 @@
       "blocks": {
         "slide_8cjNAf": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "text": "<h4>🛍️ BLACK FRIDAY · 20% en toda la tienda</h4>"
           }
@@ -42,7 +43,6 @@
         },
         "slide_WpXy9W": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "text": "<h4>  ✨ 3 JEANS x $270.000 </h4>"
           }
