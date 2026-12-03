@@ -62,6 +62,9 @@
 								<p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
 							{%- endif -%}
 
+							{%- render 'cart-look-auto-line', item: item -%}
+							{%- render 'cart-complete-look', item: item -%}
+
 							{% comment %} Price {% endcomment %}
 							<div class="hidden-desktop">
 								{%- render 'price', product: item.variant -%}
@@ -181,3 +184,5 @@
 		{%- endif -%}
 	</div>
 </div>
+
+<script src="{{ 'build-your-look.js' | asset_url }}" defer></script>

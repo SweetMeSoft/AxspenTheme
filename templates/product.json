@@ -60,6 +60,13 @@
             "padding_bottom": 16
           }
         },
+        "build-your-look": {
+          "type": "build-your-look",
+          "settings": {
+            "complemento": null,
+            "bundle": null
+          }
+        },
         "tallaje": {
           "type": "custom-liquid",
           "settings": {
@@ -143,6 +150,7 @@
         "variant",
         "delivery",
         "atc",
+        "build-your-look",
         "tallaje",
         "fit_testimonials",
         "pay",

@@ -1,0 +1,25 @@
+{% render 'build-your-look',
+  product: closest.product,
+  complemento: block.settings.complemento,
+  bundle: block.settings.bundle,
+  block_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "Arma tu look",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "complemento",
+      "label": "Complemento"
+    },
+    {
+      "type": "product",
+      "id": "bundle",
+      "label": "Producto bundle"
+    }
+  ]
+}
+{% endschema %}

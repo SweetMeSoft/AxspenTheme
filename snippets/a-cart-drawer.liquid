@@ -130,7 +130,12 @@
 
                     <tbody role="rowgroup">
                       {%- for item in cart.items -%}
-                        <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item" role="row">
+                        <tr
+                          id="CartDrawer-Item-{{ item.index | plus: 1 }}"
+                          class="cart-item"
+                          data-cart-line-key="{{ item.key | escape }}"
+                          role="row"
+                        >
                           <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
                             {% if item.image %}
                               {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
@@ -221,6 +226,9 @@
 
                               <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                             {%- endif -%}
+
+                            {%- render 'cart-look-auto-line', item: item -%}
+                            {%- render 'cart-complete-look', item: item -%}
 
                             <ul
                               class="discounts list-unstyled"
@@ -476,6 +484,8 @@
     </div>
   </div>
 </cart-drawer>
+
+<script src="{{ 'build-your-look.js' | asset_url }}" defer></script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {

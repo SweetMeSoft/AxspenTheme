@@ -1798,7 +1798,7 @@ if (!customElements.get('product-form')) {
       }
       fetch(`${routes.cart_add_url}`, config)
         .then((response) => response.json())
-        .then((response) => {
+        .then(async (response) => {
           if (response.status) {
             this.handleErrorMessage(response.description);
 
@@ -1811,6 +1811,15 @@ if (!customElements.get('product-form')) {
             return;
           } else if (this.skipCart) {
             window.location = "/checkout";
+            return;
+          }
+
+          const cartRenderResponse =
+            typeof window.axspenPrepareCartForRender === "function"
+              ? await window.axspenPrepareCartForRender(response)
+              : response;
+          if (cartRenderResponse === null) {
+            window.location.href = window.routes?.cart_url || "/cart";
             return;
           }
 
@@ -1828,7 +1837,7 @@ if (!customElements.get('product-form')) {
             return;
           }
 
-          this.handleCartUI(response);
+          this.handleCartUI(cartRenderResponse);
 
           // Update host theme cart bubble count
           this.updateCartBubbleCount();

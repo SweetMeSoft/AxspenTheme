@@ -34,6 +34,14 @@
 				endcapture
 			-%}
 
+			{%- if block.type == 'build-your-look' -%}
+				{%- render 'build-your-look',
+					product: product,
+					complemento: block.settings.complemento,
+					bundle: block.settings.bundle,
+					block_attributes: block.shopify_attributes
+				-%}
+			{%- else -%}
 			<div class="summary-item {{ block.type }}{% if saved_number == blank and block.type == 'sale-label' %} hidden{% endif %}" data-{{ block.id }} {{ block.shopify_attributes }}>
 				{%- case block.type -%}
 					{%- when '@app' -%}
@@ -759,6 +767,7 @@
 						{%- render 'product-fit-testimonials', product: product, block: block -%}
 				{%- endcase -%}
 			</div>
+			{%- endif -%}
 		{%- endfor -%}
 	</div>
 </div>

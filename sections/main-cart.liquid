@@ -143,7 +143,12 @@
 									</div>
 								{%- endcapture -%}
 
-								<tr class="product-item" data-id="{{ item.id }}" data-line="{{ forloop.index }}">
+								<tr
+									class="product-item"
+									data-id="{{ item.id }}"
+									data-line="{{ forloop.index }}"
+									data-cart-line-key="{{ item.key | escape }}"
+								>
 									{% comment %} Details {% endcomment %}
 									<td class="td-product-details">
 										<a href="{{ item.product.url }}" class="cart-item-image">
@@ -204,6 +209,9 @@
 													{%- endif -%}
 												</div>
 											{%- endif -%}
+
+											{%- render 'cart-look-auto-line', item: item -%}
+											{%- render 'cart-complete-look', item: item -%}
 
 											{%- if item.discounts.first -%}
 												<ul class="discounts" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -327,6 +335,8 @@
 		</div>
 	{%- endif -%}
 </div>
+
+<script src="{{ 'build-your-look.js' | asset_url }}" defer></script>
 
 {% schema %}
 {

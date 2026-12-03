@@ -1,0 +1,670 @@
+<section class="build-your-look-landing page-width" id="BuildYourLook-{{ section.id }}">
+  <style>
+    #BuildYourLook-{{ section.id }} {
+      box-sizing: border-box;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: var(--atlas-page-width, 1280px);
+      padding-bottom: 40px;
+      padding-left: 20px;
+      padding-right: 20px;
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__header {
+      margin: 0 auto 24px;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__title {
+      font-family: var(--font-heading-family, inherit);
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 0;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__subtitle {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 8px 0 0;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__steps {
+      display: grid;
+      gap: 8px;
+      list-style: none;
+      margin: 0 auto 10px;
+      max-width: 900px;
+      padding: 0;
+      text-align: center;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__steps li {
+      background: rgba(var(--color-foreground, 18, 18, 18), 0.04);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__condition {
+      color: rgba(var(--color-foreground, 18, 18, 18), 0.7);
+      font-size: 13px;
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 1fr);
+      justify-content: center;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__card {
+      border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.16);
+      border-radius: 8px;
+      min-width: 0;
+      padding: 12px;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__items {
+      align-items: start;
+      display: grid;
+      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__item {
+      align-content: start;
+      display: grid;
+      grid-template-rows: auto minmax(2.7em, auto) minmax(1.35em, auto) auto;
+      min-width: 0;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__image-wrap {
+      aspect-ratio: 3 / 4;
+      background: rgba(var(--color-foreground, 18, 18, 18), 0.04);
+      border-radius: 4px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__image {
+      display: block;
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__name {
+      font-size: 13px;
+      line-height: 1.35;
+      margin: 0 0 4px;
+      max-height: calc(2 * 1.35em);
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__variant,
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__item-price {
+      font-size: 12px;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__variant {
+      max-height: 1.35em;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__item-price {
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__plus {
+      align-self: center;
+      color: rgba(var(--color-foreground, 18, 18, 18), 0.65);
+      font-size: 22px;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__totals {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+      margin: 14px 0;
+      text-align: left;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__normal-price {
+      color: rgba(var(--color-foreground, 18, 18, 18), 0.6);
+      font-size: 14px;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__bundle-price {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__button {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    #BuildYourLook-{{ section.id }} .build-your-look-landing__empty {
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    @media screen and (min-width: 750px) {
+      #BuildYourLook-{{ section.id }} {
+        padding-left: 50px;
+        padding-right: 50px;
+      }
+
+      #BuildYourLook-{{ section.id }} .build-your-look-landing__steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      #BuildYourLook-{{ section.id }} .build-your-look-landing__grid {
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(0, calc(50% - 10px)));
+      }
+    }
+
+    @media screen and (min-width: 990px) {
+      #BuildYourLook-{{ section.id }} .build-your-look-landing__grid {
+        grid-template-columns: repeat(auto-fit, minmax(0, calc(33.333333% - 13.333333px)));
+      }
+    }
+  </style>
+
+  <header class="build-your-look-landing__header">
+    {% if section.settings.title != blank %}
+      <h1 class="build-your-look-landing__title">{{ section.settings.title | escape }}</h1>
+    {% endif %}
+    {% if section.settings.subtitle != blank %}
+      <p class="build-your-look-landing__subtitle">{{ section.settings.subtitle | escape }}</p>
+    {% endif %}
+  </header>
+
+  <ol class="build-your-look-landing__steps">
+    {% assign step_settings = 'step_one,step_two,step_three' | split: ',' %}
+    {% for step_setting in step_settings %}
+      {% assign step_text = section.settings[step_setting] %}
+      {% if step_text != blank %}
+        <li>{{ step_text | escape }}</li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+
+  {% if section.settings.condition != blank %}
+    <p class="build-your-look-landing__condition">{{ section.settings.condition | escape }}</p>
+  {% endif %}
+
+  {% liquid
+    assign look_collection = section.settings.collection
+    assign max_looks = section.settings.max_looks | default: 6 | plus: 0
+    assign look_count = 0
+    assign rendered_bundle_ids = '|'
+  %}
+
+  {% if look_collection != blank %}
+    <div class="build-your-look-landing__grid">
+      {% for look_product in look_collection.products %}
+        {% if look_count >= max_looks %}
+          {% break %}
+        {% endif %}
+
+        {% liquid
+          assign look_complement = look_product.metafields.custom.look_complemento.value
+          assign look_bundle = look_product.metafields.custom.look_bundle.value
+          assign look_fixed_variant = look_bundle.metafields.custom.look_variante_fija.value
+          assign look_current_variant = blank
+          assign look_complement_variant = blank
+          assign look_current_variant_eligible = false
+          assign look_complement_variant_eligible = false
+          assign look_bundle_options_valid = true
+          assign look_fixed_options_valid = true
+          assign look_has_eligible_complement_combination = false
+          assign look_fixed_option_indexes = '|'
+          assign look_current_mapping_indexes = '|'
+          assign look_complement_mapping_indexes = '|'
+          assign look_current_mapping_count = 0
+          assign look_complement_mapping_count = 0
+          assign look_bundle_options_count = look_bundle.options.size
+          assign look_current_expected_option_count = look_product.options.size
+          assign look_candidate_bundle_id = '|' | append: look_bundle.id | append: '|'
+
+          if look_product.has_only_default_variant
+            assign look_current_expected_option_count = 0
+          endif
+
+          unless look_product.tags contains 'excluir-combo'
+            for candidate_variant in look_product.variants
+              if candidate_variant.available
+                assign look_current_variant = candidate_variant
+                break
+              endif
+            endfor
+          endunless
+
+          if look_current_variant != blank and look_complement != blank
+            capture current_variant_eligibility
+              render 'look-product-eligibility', eligibility_product: look_product, eligibility_variant: look_current_variant, eligibility_complement: look_complement
+            endcapture
+            assign current_variant_eligibility = current_variant_eligibility | strip
+            if current_variant_eligibility == 'true'
+              assign look_current_variant_eligible = true
+            endif
+          endif
+
+          if look_complement != blank and look_bundle != blank and look_bundle.available
+            assign current_title_lower = look_product.title | downcase
+            assign complement_title_lower = look_complement.title | downcase
+            assign current_title_size = look_product.title | size
+            assign complement_title_size = look_complement.title | size
+
+            for bundle_option in look_bundle.options
+              assign bundle_option_lower = bundle_option | downcase
+              assign current_option_prefix = bundle_option | slice: 0, current_title_size | downcase
+              assign complement_option_prefix = bundle_option | slice: 0, complement_title_size | downcase
+              assign maps_to_current = false
+              assign maps_to_complement = false
+
+              if current_option_prefix == current_title_lower
+                assign maps_to_current = true
+              endif
+              if complement_option_prefix == complement_title_lower
+                assign maps_to_complement = true
+              endif
+
+              if maps_to_current and maps_to_complement
+                assign look_bundle_options_valid = false
+              elsif maps_to_current
+                assign option_suffix = bundle_option | slice: current_title_size, 1000 | strip | remove: '(' | remove: ')' | remove: '[' | remove: ']' | remove: '{' | remove: '}' | remove: ':' | remove: '-'
+                assign option_suffix = option_suffix | downcase | strip
+                assign mapped_option_index = -1
+
+                for product_option in look_product.options
+                  assign product_option_normalized = product_option | downcase
+                  if option_suffix == blank and look_product.options.size == 1
+                    assign mapped_option_index = forloop.index0
+                    break
+                  elsif option_suffix != blank
+                    if option_suffix contains product_option_normalized or product_option_normalized contains option_suffix
+                      assign mapped_option_index = forloop.index0
+                      break
+                    endif
+                  endif
+                endfor
+
+                if mapped_option_index == -1 and look_product.options.size == 1
+                  assign mapped_option_index = 0
+                endif
+
+                if mapped_option_index == -1
+                  assign look_bundle_options_valid = false
+                else
+                  assign mapped_index_token = '|' | append: mapped_option_index | append: '|'
+                  if look_current_mapping_indexes contains mapped_index_token
+                    assign look_bundle_options_valid = false
+                  else
+                    assign look_current_mapping_indexes = look_current_mapping_indexes | append: mapped_option_index | append: '|'
+                    assign look_current_mapping_count = look_current_mapping_count | plus: 1
+                  endif
+                endif
+              elsif maps_to_complement
+                assign option_suffix = bundle_option | slice: complement_title_size, 1000 | strip | remove: '(' | remove: ')' | remove: '[' | remove: ']' | remove: '{' | remove: '}' | remove: ':' | remove: '-'
+                assign option_suffix = option_suffix | downcase | strip
+                assign mapped_option_index = -1
+
+                for product_option in look_complement.options
+                  assign product_option_normalized = product_option | downcase
+                  if option_suffix == blank and look_complement.options.size == 1
+                    assign mapped_option_index = forloop.index0
+                    break
+                  elsif option_suffix != blank
+                    if option_suffix contains product_option_normalized or product_option_normalized contains option_suffix
+                      assign mapped_option_index = forloop.index0
+                      break
+                    endif
+                  endif
+                endfor
+
+                if mapped_option_index == -1 and look_complement.options.size == 1
+                  assign mapped_option_index = 0
+                endif
+
+                if mapped_option_index == -1
+                  assign look_bundle_options_valid = false
+                else
+                  assign mapped_index_token = '|' | append: mapped_option_index | append: '|'
+                  if look_complement_mapping_indexes contains mapped_index_token
+                    assign look_bundle_options_valid = false
+                  else
+                    assign look_complement_mapping_indexes = look_complement_mapping_indexes | append: mapped_option_index | append: '|'
+                    assign look_complement_mapping_count = look_complement_mapping_count | plus: 1
+                  endif
+                endif
+              else
+                assign look_bundle_options_valid = false
+              endif
+            endfor
+
+            if look_current_mapping_count != look_current_expected_option_count or look_current_mapping_count > 2
+              assign look_bundle_options_valid = false
+            endif
+            if look_complement_mapping_count > 1
+              assign look_bundle_options_valid = false
+            endif
+            if look_complement.has_only_default_variant and look_complement_mapping_count > 0
+              assign look_bundle_options_valid = false
+            endif
+            assign mapped_bundle_option_count = look_current_mapping_count | plus: look_complement_mapping_count
+            if mapped_bundle_option_count != look_bundle_options_count or look_bundle_options_count > 3
+              assign look_bundle_options_valid = false
+            endif
+
+            unless look_complement.has_only_default_variant
+              for product_option in look_complement.options
+                assign option_index_token = '|' | append: forloop.index0 | append: '|'
+                unless look_complement_mapping_indexes contains option_index_token
+                  assign look_fixed_option_indexes = look_fixed_option_indexes | append: forloop.index0 | append: '|'
+                endunless
+              endfor
+            endunless
+
+            if look_fixed_variant != blank and look_fixed_variant.product.id != look_complement.id
+              assign look_fixed_options_valid = false
+            endif
+            if look_fixed_option_indexes != '|'
+              if look_fixed_variant == blank or look_fixed_variant.product.id != look_complement.id
+                assign look_fixed_options_valid = false
+              else
+                for product_option in look_complement.options
+                  assign option_index_token = '|' | append: forloop.index0 | append: '|'
+                  if look_fixed_option_indexes contains option_index_token
+                    assign fixed_option_value = look_fixed_variant.options[forloop.index0]
+                    if fixed_option_value == blank
+                      assign look_fixed_options_valid = false
+                    endif
+                  endif
+                endfor
+              endif
+            endif
+
+            if look_fixed_variant != blank
+              assign look_complement_variant = look_fixed_variant
+              capture fixed_variant_eligibility
+                render 'look-product-eligibility', eligibility_product: look_complement, eligibility_variant: look_fixed_variant, eligibility_complement: look_product
+              endcapture
+              assign fixed_variant_eligibility = fixed_variant_eligibility | strip
+              if fixed_variant_eligibility == 'true'
+                assign look_complement_variant_eligible = true
+              endif
+            else
+              unless look_complement.tags contains 'excluir-combo'
+                for candidate_variant in look_complement.variants
+                  if candidate_variant.available
+                    assign look_complement_variant = candidate_variant
+                    capture complement_variant_eligibility
+                      render 'look-product-eligibility', eligibility_product: look_complement, eligibility_variant: candidate_variant, eligibility_complement: look_product
+                    endcapture
+                    assign complement_variant_eligibility = complement_variant_eligibility | strip
+                    if complement_variant_eligibility == 'true'
+                      assign look_complement_variant_eligible = true
+                    endif
+                    break
+                  endif
+                endfor
+              endunless
+            endif
+
+            if look_complement_variant_eligible and look_complement.tags contains 'excluir-combo'
+              assign look_complement_variant_eligible = false
+            endif
+
+            if look_complement_variant_eligible
+              for candidate_variant in look_complement.variants
+                if candidate_variant.available
+                  capture candidate_complement_eligibility
+                    render 'look-product-eligibility', eligibility_product: look_complement, eligibility_variant: candidate_variant, eligibility_complement: look_product
+                  endcapture
+                  assign candidate_complement_eligibility = candidate_complement_eligibility | strip
+                  if candidate_complement_eligibility == 'true'
+                    assign candidate_matches_fixed_options = true
+                    unless look_fixed_variant == blank
+                      for product_option in look_complement.options
+                        assign option_index_token = '|' | append: forloop.index0 | append: '|'
+                        if look_fixed_option_indexes contains option_index_token
+                          assign candidate_value = candidate_variant.options[forloop.index0]
+                          assign fixed_value = look_fixed_variant.options[forloop.index0]
+                          if candidate_value != fixed_value
+                            assign candidate_matches_fixed_options = false
+                          endif
+                        endif
+                      endfor
+                    endunless
+                    if candidate_matches_fixed_options
+                      assign look_has_eligible_complement_combination = true
+                      break
+                    endif
+                  endif
+                endif
+              endfor
+            endif
+
+            assign look_bundle_min_price = blank
+            assign look_bundle_max_price = blank
+            for bundle_variant in look_bundle.variants
+              if bundle_variant.available
+                if look_bundle_min_price == blank or bundle_variant.price < look_bundle_min_price
+                  assign look_bundle_min_price = bundle_variant.price
+                endif
+                if look_bundle_max_price == blank or bundle_variant.price > look_bundle_max_price
+                  assign look_bundle_max_price = bundle_variant.price
+                endif
+              endif
+            endfor
+          endif
+
+          assign look_is_valid = false
+          if look_complement != blank and look_bundle != blank and look_bundle.available and look_current_variant_eligible and look_complement_variant_eligible and look_has_eligible_complement_combination and look_bundle_options_valid and look_fixed_options_valid and look_bundle_min_price != blank
+            assign look_is_valid = true
+          endif
+          if look_is_valid and rendered_bundle_ids contains look_candidate_bundle_id
+            assign look_is_valid = false
+          endif
+        %}
+
+        {% if look_is_valid %}
+          {% liquid
+            assign rendered_bundle_ids = rendered_bundle_ids | append: look_bundle.id | append: '|'
+            assign look_count = look_count | plus: 1
+            assign look_total_normal = look_current_variant.price | plus: look_complement_variant.price
+            assign current_image = look_current_variant.featured_image | default: look_product.featured_image
+            assign complement_image = look_complement_variant.featured_image | default: look_complement.featured_image
+
+            assign current_option_label = ''
+
+            assign fixed_option_label_count = 0
+            capture complement_option_label
+              if look_fixed_variant != blank and look_fixed_option_indexes != '|'
+                for product_option in look_complement.options
+                  assign option_index = forloop.index0
+                  assign option_index_token = '|' | append: option_index | append: '|'
+                  if look_fixed_option_indexes contains option_index_token
+                    if fixed_option_label_count > 0
+                      echo ' · '
+                    endif
+                    assign fixed_option_value = look_fixed_variant.options[option_index]
+                    assign fixed_option_label = product_option | append: ': ' | append: fixed_option_value
+                    echo fixed_option_label
+                    assign fixed_option_label_count = fixed_option_label_count | plus: 1
+                  endif
+                endfor
+              endif
+            endcapture
+            assign complement_option_label = complement_option_label | strip
+
+            assign top_product = look_product
+            assign top_variant = look_current_variant
+            assign top_image = current_image
+            assign top_option_label = current_option_label
+            assign bottom_product = look_complement
+            assign bottom_variant = look_complement_variant
+            assign bottom_image = complement_image
+            assign bottom_option_label = complement_option_label
+            assign current_type = look_product.type | downcase
+            assign complement_type = look_complement.type | downcase
+            assign current_is_bottom = false
+            assign complement_is_top = false
+
+            if current_type contains 'inferior'
+              assign current_is_bottom = true
+            endif
+            if complement_type contains 'superior' or complement_type contains 'chaqueta'
+              assign complement_is_top = true
+            endif
+
+            if current_is_bottom and complement_is_top
+              assign top_product = look_complement
+              assign top_variant = look_complement_variant
+              assign top_image = complement_image
+              assign top_option_label = complement_option_label
+              assign bottom_product = look_product
+              assign bottom_variant = look_current_variant
+              assign bottom_image = current_image
+              assign bottom_option_label = current_option_label
+            endif
+          %}
+          <article class="build-your-look-landing__card">
+            <div class="build-your-look-landing__items">
+              <div class="build-your-look-landing__item">
+                <div class="build-your-look-landing__image-wrap">
+                  {% if top_image != blank %}
+                    <img
+                      class="build-your-look-landing__image"
+                      src="{{ top_image | image_url: width: 640 }}"
+                      alt="{{ top_product.title | escape }}"
+                      loading="lazy"
+                      width="320"
+                    >
+                  {% endif %}
+                </div>
+                <h2 class="build-your-look-landing__name">{{ top_product.title | escape }}</h2>
+                <p class="build-your-look-landing__variant">{{ top_option_label | escape }}</p>
+                <p class="build-your-look-landing__item-price">{{ top_variant.price | money }}</p>
+              </div>
+              <span class="build-your-look-landing__plus" aria-hidden="true">+</span>
+              <div class="build-your-look-landing__item">
+                <div class="build-your-look-landing__image-wrap">
+                  {% if bottom_image != blank %}
+                    <img
+                      class="build-your-look-landing__image"
+                      src="{{ bottom_image | image_url: width: 640 }}"
+                      alt="{{ bottom_product.title | escape }}"
+                      loading="lazy"
+                      width="320"
+                    >
+                  {% endif %}
+                </div>
+                <h2 class="build-your-look-landing__name">{{ bottom_product.title | escape }}</h2>
+                <p class="build-your-look-landing__variant">{{ bottom_option_label | escape }}</p>
+                <p class="build-your-look-landing__item-price">{{ bottom_variant.price | money }}</p>
+              </div>
+            </div>
+            <div class="build-your-look-landing__totals">
+              <s class="build-your-look-landing__normal-price">{{ look_total_normal | money }}</s>
+              <span class="build-your-look-landing__bundle-price">
+                {% if look_bundle_min_price != look_bundle_max_price %}Desde {% endif %}{{ look_bundle_min_price | money }}
+              </span>
+            </div>
+            <a class="button primary-button build-your-look__button build-your-look-landing__button" href="{{ look_product.url }}">
+              Ver el look
+            </a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if look_count == 0 %}
+    <p class="build-your-look-landing__empty">{{ section.settings.empty_message | escape }}</p>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Arma tu look landing",
+  "tag": "section",
+  "class": "build-your-look-landing-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Arma tu look"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "2 prendas con 15% off"
+    },
+    {
+      "type": "text",
+      "id": "step_one",
+      "label": "Paso 1",
+      "default": "1. Elige una prenda"
+    },
+    {
+      "type": "text",
+      "id": "step_two",
+      "label": "Paso 2",
+      "default": "2. Te sugerimos la otra mitad del look"
+    },
+    {
+      "type": "text",
+      "id": "step_three",
+      "label": "Paso 3",
+      "default": "3. Llévate las 2 y ahorra 15%"
+    },
+    {
+      "type": "textarea",
+      "id": "condition",
+      "label": "Condición",
+      "default": "Aplica llevando las 2 prendas del look. No acumulable con otras promociones."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección de origen"
+    },
+    {
+      "type": "range",
+      "id": "max_looks",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "Cantidad máxima de looks"
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Mensaje cuando no hay looks",
+      "default": "Pronto encontrarás nuevos looks aquí."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Arma tu look landing"
+    }
+  ]
+}
+{% endschema %}

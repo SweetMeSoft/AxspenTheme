@@ -1,0 +1,40 @@
+{% liquid
+  assign look_product_is_eligible = true
+
+  if eligibility_complement != blank
+    assign eligibility_product_type = eligibility_product.type | strip | downcase
+    assign eligibility_complement_type = eligibility_complement.type | strip | downcase
+    assign eligibility_product_group = blank
+    assign eligibility_complement_group = blank
+
+    if eligibility_product_type == 'superior' or eligibility_product_type == 'chaqueta'
+      assign eligibility_product_group = 'arriba'
+    elsif eligibility_product_type == 'inferior'
+      assign eligibility_product_group = 'abajo'
+    endif
+
+    if eligibility_complement_type == 'superior' or eligibility_complement_type == 'chaqueta'
+      assign eligibility_complement_group = 'arriba'
+    elsif eligibility_complement_type == 'inferior'
+      assign eligibility_complement_group = 'abajo'
+    endif
+
+    if eligibility_product_group == 'arriba' and eligibility_complement_group == 'abajo'
+      assign look_type_pair_is_eligible = true
+    elsif eligibility_product_group == 'abajo' and eligibility_complement_group == 'arriba'
+      assign look_type_pair_is_eligible = true
+    else
+      assign look_type_pair_is_eligible = false
+    endif
+
+    unless look_type_pair_is_eligible
+      assign look_product_is_eligible = false
+    endunless
+  endif
+
+  if eligibility_product.tags contains 'excluir-combo'
+    assign look_product_is_eligible = false
+  elsif eligibility_variant.compare_at_price != blank and eligibility_variant.compare_at_price > eligibility_variant.price
+    assign look_product_is_eligible = false
+  endif
+%}{{ look_product_is_eligible }}

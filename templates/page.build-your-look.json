@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "build-your-look-landing",
+      "settings": {
+        "collection": "arma-tu-look"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

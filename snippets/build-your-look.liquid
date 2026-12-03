@@ -1,0 +1,259 @@
+{% liquid
+  assign look_complemento = product.metafields.custom.look_complemento.value | default: complemento
+  assign look_bundle = product.metafields.custom.look_bundle.value | default: bundle
+  assign look_fixed_variant = look_bundle.metafields.custom.look_variante_fija.value
+  assign look_current_product_excluded = false
+  assign look_complement_product_excluded = false
+  assign look_current_has_eligible_variant = false
+  assign look_complement_has_eligible_variant = false
+  assign current_variant = product.selected_or_first_available_variant
+  assign complemento_variant = blank
+
+  if product.tags contains 'excluir-combo'
+    assign look_current_product_excluded = true
+  endif
+
+  if look_complemento != blank and look_complemento.tags contains 'excluir-combo'
+    assign look_complement_product_excluded = true
+  endif
+
+  for candidate_variant in product.variants
+    capture candidate_eligibility
+      render 'look-product-eligibility', eligibility_product: product, eligibility_variant: candidate_variant, eligibility_complement: look_complemento
+    endcapture
+    assign candidate_eligibility = candidate_eligibility | strip
+    if candidate_eligibility == 'true'
+      assign look_current_has_eligible_variant = true
+      break
+    endif
+  endfor
+
+  if look_complemento != blank
+    for candidate_variant in look_complemento.variants
+      capture candidate_eligibility
+        render 'look-product-eligibility', eligibility_product: look_complemento, eligibility_variant: candidate_variant, eligibility_complement: product
+      endcapture
+      assign candidate_eligibility = candidate_eligibility | strip
+      if candidate_eligibility == 'true'
+        assign look_complement_has_eligible_variant = true
+        assign complemento_variant = candidate_variant
+        break
+      endif
+    endfor
+  endif
+%}
+
+{% if look_complemento != blank and look_bundle != blank and product.id != look_bundle.id and look_bundle.available and look_current_has_eligible_variant and look_complement_has_eligible_variant %}
+  {% liquid
+    assign bundle_variant = look_bundle.selected_or_first_available_variant
+    assign total_normal = current_variant.price | plus: complemento_variant.price
+  %}
+
+  <style>
+    .build-your-look {
+      border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.16);
+      border-radius: 8px;
+      margin: 16px 0;
+      padding: 16px;
+      text-align: left;
+    }
+
+    .build-your-look__title {
+      color: rgb(var(--color-foreground, 18, 18, 18));
+      font-family: var(--font-heading-family, inherit);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .build-your-look__items {
+      align-items: start;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .build-your-look__item {
+      min-width: 0;
+    }
+
+    .build-your-look__image {
+      aspect-ratio: 3 / 4;
+      background: rgba(var(--color-foreground, 18, 18, 18), 0.04);
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 8px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .build-your-look__item-name {
+      color: rgb(var(--color-foreground, 18, 18, 18));
+      font-size: 13px;
+      line-height: 1.35;
+      margin: 0 0 4px;
+      max-height: calc(2 * 1.35em);
+    }
+
+    .build-your-look__item-option {
+      font-size: 12px;
+      line-height: 1.35;
+      margin: 0 0 4px;
+      min-height: 1.35em;
+    }
+
+    .build-your-look__item-price {
+      color: rgb(var(--color-foreground, 18, 18, 18));
+      font-size: 13px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .build-your-look__selector {
+      margin: 12px 0;
+    }
+
+    .build-your-look__selector .field-title {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .build-your-look__selector select {
+      width: 100%;
+    }
+
+    .build-your-look__plus {
+      color: rgba(var(--color-foreground, 18, 18, 18), 0.65);
+      font-size: 22px;
+      font-weight: 400;
+      padding-bottom: 22px;
+    }
+
+    .build-your-look__totals {
+      align-items: baseline;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 7px 0 12px;
+    }
+
+    .build-your-look__total-normal {
+      color: rgba(var(--color-foreground, 18, 18, 18), 0.6);
+      font-size: 14px;
+    }
+
+    .build-your-look__total-bundle {
+      color: rgb(var(--color-foreground, 18, 18, 18));
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .build-your-look__button {
+      width: 100%;
+    }
+
+    .build-your-look__disclaimer {
+      color: rgba(var(--color-foreground, 18, 18, 18), 0.68);
+      font-size: 12px;
+      line-height: 1.4;
+      margin: 10px 0 0;
+    }
+
+    @media screen and (max-width: 480px) {
+      .build-your-look {
+        padding: 12px;
+      }
+
+      .build-your-look__items {
+        gap: 8px;
+      }
+    }
+  </style>
+
+  <div class="build-your-look" data-build-your-look hidden
+    {{ block_attributes }}
+    data-current-product-id="{{ product.id }}"
+    data-complement-product-id="{{ look_complemento.id }}"
+    data-bundle-product-id="{{ look_bundle.id }}"
+    data-current-variant-id="{{ current_variant.id }}"
+    data-complement-variant-id="{{ complemento_variant.id }}"
+    data-bundle-variant-id="{{ bundle_variant.id }}"
+  >
+    <h2 class="build-your-look__title">Arma tu look</h2>
+    <div class="build-your-look__items">
+      <div class="build-your-look__item" data-build-your-look-current-item>
+        {% assign current_image = current_variant.featured_image | default: product.featured_image %}
+        {% if current_image != blank %}
+          <img
+            class="build-your-look__image"
+            src="{{ current_image | image_url: width: 240 }}"
+            alt="{{ product.title | escape }}"
+            loading="lazy"
+            width="120"
+          >
+        {% endif %}
+        <h3 class="build-your-look__item-name">{{ product.title | escape }}</h3>
+        <p class="build-your-look__item-option" aria-hidden="true"></p>
+        <p class="build-your-look__item-price" data-build-your-look-current-price>{{ current_variant.price | money }}</p>
+      </div>
+      <span class="build-your-look__plus" aria-hidden="true">+</span>
+      <div class="build-your-look__item" data-build-your-look-complement-item>
+        {% if look_complemento.featured_image != blank %}
+          <img
+            class="build-your-look__image"
+            src="{{ look_complemento.featured_image | image_url: width: 240 }}"
+            alt="{{ look_complemento.title | escape }}"
+            loading="lazy"
+            width="120"
+          >
+        {% endif %}
+        <h3 class="build-your-look__item-name">{{ look_complemento.title | escape }}</h3>
+        <p class="build-your-look__item-option" data-build-your-look-complement-fixed-options></p>
+        <p class="build-your-look__item-price" data-build-your-look-complement-price>{{ complemento_variant.price | money }}</p>
+      </div>
+    </div>
+    <div class="build-your-look__selector" data-build-your-look-complement-selector hidden>
+      <label class="field-title">
+        <span data-build-your-look-complement-label></span>
+        <select class="field-value" data-build-your-look-complement-select></select>
+      </label>
+    </div>
+    <div class="build-your-look__totals">
+      <s class="build-your-look__total-normal" data-build-your-look-total-normal>{{ total_normal | money }}</s>
+      <span class="build-your-look__total-bundle" data-build-your-look-bundle-price>{{ bundle_variant.price | money }}</span>
+    </div>
+    <button class="button primary-button build-your-look__button" type="button" data-build-your-look-add-to-cart disabled>
+      Agregar el look al carrito
+    </button>
+    <p class="build-your-look__disclaimer">Aplica llevando las 2 prendas del look. No acumulable con otras promociones.</p>
+    <p class="build-your-look__error" role="alert" data-build-your-look-error hidden></p>
+    <script type="application/json" data-build-your-look-config>
+      {
+        "bundleOptions": {{ look_bundle.options | json }},
+        "bundleVariants": {{ look_bundle.variants | json }},
+        "currentProductOptions": {{ product.options | json }},
+        "currentVariantIds": {{ product.variants | map: 'id' | json }},
+        "currentVariantCompareAtPrices": {{ product.variants | map: 'compare_at_price' | json }},
+        "currentProductHasOnlyDefaultVariant": {{ product.has_only_default_variant | json }},
+        "currentProductExcluded": {{ look_current_product_excluded | json }},
+        "complementProductExcluded": {{ look_complement_product_excluded | json }},
+        "currentProductType": {{ product.type | json }},
+        "complementProductType": {{ look_complemento.type | json }},
+        "currentVariant": {{ current_variant | json }},
+        "complementOptions": {{ look_complemento.options | json }},
+        "complementVariants": {{ look_complemento.variants | json }},
+        "complementHasOnlyDefaultVariant": {{ look_complemento.has_only_default_variant | json }},
+        "complementDefaultVariant": {{ complemento_variant | json }},
+        "fixedComplementVariant": {% if look_fixed_variant != blank %}{{ look_fixed_variant | json }}{% else %}null{% endif %},
+        "fixedComplementVariantProductId": {% if look_fixed_variant != blank %}{{ look_fixed_variant.product.id | json }}{% else %}null{% endif %},
+        "currentTitle": {{ product.title | json }},
+        "complementTitle": {{ look_complemento.title | json }},
+        "complementId": {{ look_complemento.id | json }},
+        "bundleId": {{ look_bundle.id | json }},
+        "bundleAvailable": {{ look_bundle.available | json }}
+      }
+    </script>
+  </div>
+  <script src="{{ 'build-your-look.js' | asset_url }}" defer></script>
+{% endif %}

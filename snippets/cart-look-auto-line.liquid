@@ -1,0 +1,78 @@
+{% liquid
+  assign auto_complemento = item.product.metafields.custom.look_complemento.value
+  assign auto_bundle = item.product.metafields.custom.look_bundle.value
+  assign auto_fixed_variant = auto_bundle.metafields.custom.look_variante_fija.value
+  assign auto_line_is_bundle_related = false
+  assign auto_line_is_eligible = false
+  assign auto_line_is_source_eligible = false
+  assign auto_line_product_excluded = false
+  assign auto_line_has_parent_relationship = false
+  assign auto_line_has_item_components = false
+
+  if item.parent_relationship != blank
+    assign auto_line_has_parent_relationship = true
+  endif
+
+  if item.item_components != blank
+    assign auto_line_has_item_components = true
+  endif
+
+  if auto_line_has_item_components or auto_line_has_parent_relationship
+    assign auto_line_is_bundle_related = true
+  endif
+
+  if auto_bundle != blank and item.product_id == auto_bundle.id
+    assign auto_line_is_bundle_related = true
+  endif
+
+  if item.product.tags contains 'excluir-combo'
+    assign auto_line_product_excluded = true
+  endif
+
+  capture auto_line_eligibility
+    render 'look-product-eligibility', eligibility_product: item.product, eligibility_variant: item.variant, eligibility_complement: auto_complemento
+  endcapture
+  assign auto_line_eligibility = auto_line_eligibility | strip
+  if auto_line_eligibility == 'true'
+    assign auto_line_is_eligible = true
+  endif
+
+  if auto_line_is_eligible and auto_complemento != blank and auto_bundle != blank and auto_bundle.available and auto_line_is_bundle_related == false
+    assign auto_line_is_source_eligible = true
+  endif
+%}
+
+<script type="application/json" data-cart-look-auto-line>
+  {
+    "lineKey": {{ item.key | json }},
+    "lineProductId": {{ item.product_id | json }},
+    "lineProductTitle": {{ item.product.title | json }},
+    "lineProductType": {{ item.product.type | json }},
+    "lineProductOptions": {{ item.product.options | json }},
+    "lineHasOnlyDefaultVariant": {{ item.product.has_only_default_variant | json }},
+    "lineVariant": {{ item.variant | json }},
+    "lineProperties": {{ item.properties | json }},
+    "lineSellingPlanAllocation": {{ item.selling_plan_allocation | json }},
+    "lineQuantity": {{ item.quantity | json }},
+    "lineProductExcluded": {{ auto_line_product_excluded | json }},
+    "lineIsEligible": {{ auto_line_is_eligible | json }},
+    "lineHasParentRelationship": {{ auto_line_has_parent_relationship | json }},
+    "lineHasItemComponents": {{ auto_line_has_item_components | json }},
+    "lineIsBundleRelated": {{ auto_line_is_bundle_related | json }},
+    "lineIsSourceEligible": {{ auto_line_is_source_eligible | json }},
+    "complementId": {% if auto_complemento != blank %}{{ auto_complemento.id | json }}{% else %}null{% endif %},
+    "complementTitle": {% if auto_complemento != blank %}{{ auto_complemento.title | json }}{% else %}null{% endif %},
+    "complementProductType": {% if auto_complemento != blank %}{{ auto_complemento.type | json }}{% else %}null{% endif %},
+    "complementOptions": {% if auto_complemento != blank %}{{ auto_complemento.options | json }}{% else %}[]{% endif %},
+    "complementHasOnlyDefaultVariant": {% if auto_complemento != blank %}{{ auto_complemento.has_only_default_variant | json }}{% else %}true{% endif %},
+    "fixedComplementVariant": {% if auto_fixed_variant != blank %}{{ auto_fixed_variant | json }}{% else %}null{% endif %},
+    "fixedComplementVariantProductId": {% if auto_fixed_variant != blank %}{{ auto_fixed_variant.product.id | json }}{% else %}null{% endif %},
+    "bundleId": {% if auto_bundle != blank %}{{ auto_bundle.id | json }}{% else %}null{% endif %},
+    "bundleAvailable": {% if auto_bundle != blank %}{{ auto_bundle.available | json }}{% else %}false{% endif %},
+    "bundleOptions": {% if auto_bundle != blank %}{{ auto_bundle.options | json }}{% else %}[]{% endif %},
+    "bundleVariants": {% if auto_bundle != blank %}{{ auto_bundle.variants | json }}{% else %}[]{% endif %}
+  }
+</script>
+<span class="cart-look-auto-loading" data-cart-look-auto-loading hidden role="status" aria-live="polite">
+  Armando tu look…
+</span>
